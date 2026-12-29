@@ -1,5 +1,5 @@
 name: Fix410 retired API scan
-description: "Finds retired API calls (GoneException: This deprecated endpoint has been removed; Index for confluence was not replaced: indexer received 0 documents; MC1220762 advancedqueries/run stops returning data on February 1, 2027). Reads files only."
+description: "GoneException: deprecated endpoint removed; indexer received 0 documents; MC1220762 advancedqueries/run. Reads files only."
 branding:
   icon: search
   color: gray-dark
