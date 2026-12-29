@@ -1,0 +1,31 @@
+{
+  "name": "fix410",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Scan code and installed packages for retired API endpoints: GoneException: This deprecated endpoint has been removed | Index for confluence was not replaced: indexer received 0 documents | MC1220762 advancedqueries/run stops returning data on February 1, 2027",
+  "bin": {
+    "fix410": "bin/fix410.mjs"
+  },
+  "files": [
+    "bin/",
+    "rules/",
+    "docs/",
+    "action.yml",
+    "llms.txt",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {},
+  "keywords": [
+    "http-410",
+    "goneexception",
+    "retired-api",
+    "mc1220762",
+    "advancedqueries-run",
+    "api-scanner"
+  ]
+}

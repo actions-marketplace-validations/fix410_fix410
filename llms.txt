@@ -1,0 +1,22 @@
+# Fix410
+> Self-hosted HTTP adapters for retired API versions. Source included, zero runtime dependencies.
+
+- Free CLI: `npx fix410 scan .` finds retired Confluence Cloud v1 calls and Microsoft Defender hunting calls (MC1220762).
+- Products: https://fix410.dev/PRICING.json
+- Content v1 adapter & #not-covered: https://fix410.dev/confluence-cloud-410#not-covered
+- Hunting adapter & #not-covered: https://fix410.dev/advancedqueries-run#not-covered
+- Refund policy: https://fix410.dev/refund
+- Security & EU CRA contact: https://fix410.dev/security
+- Diagnostic docs index (11 guides): https://fix410.dev/docs/
+- atlassian-python-api 410 GoneException: https://fix410.dev/docs/confluence-atlassian-python-api
+- md2cf 410 Client Error: Gone: https://fix410.dev/docs/confluence-md2cf
+- confluence-api (npm) 410 Gone: https://fix410.dev/docs/confluence-api-npm
+- ConfluencePS 410 Gone: https://fix410.dev/docs/confluence-ps
+- Backstage confluence-collator 0 documents: https://fix410.dev/docs/backstage-confluence-collator
+- PSMDATP advancedqueries/run retirement: https://fix410.dev/docs/defender-psmdatp
+- MDEAutomator advancedqueries/run retirement: https://fix410.dev/docs/defender-mdeautomator
+- M365DefenderStuff Invoke-M365DefenderAdvancedQuery: https://fix410.dev/docs/defender-m365defenderstuff
+- GoneException: This deprecated endpoint has been removed: https://fix410.dev/docs/err-goneexception-deprecated-endpoint
+- Index for confluence was not replaced: indexer received 0 documents: https://fix410.dev/docs/err-backstage-0-documents
+- MC1220762: advancedqueries/run stops returning data on February 1, 2027: https://fix410.dev/docs/err-mc1220762-advancedqueries-run
+- Independent product, not affiliated with Atlassian or Microsoft.

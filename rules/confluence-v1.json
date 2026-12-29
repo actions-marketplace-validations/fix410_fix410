@@ -1,0 +1,38 @@
+{
+  "group": "confluence-v1",
+  "vendorDocs": "https://developer.atlassian.com/cloud/confluence/rest/v2/intro/",
+  "livingV1Pattern": "\\b(?:rest\\/api\\/(?:content\\/search|contentbody\\/convert|search|user|group|template|audit|restriction|content\\/[^/\\s'\"]+(?:\\/move|\\/copy|\\/restriction))|pagehierarchy\\/copy|content\\/\\{?[^/\\s'\"]+\\}?\\/child\\/attachment['\"]?\\s*,\\s*files=|method=['\"]?POST['\"]?[^\\n]*\\/label)",
+  "rules": [
+    {
+      "id": "confluence-v1-content",
+      "pattern": "(?:wiki\\/)?rest\\/api\\/content(?![\\/\\w-]*(?:search|body\\/convert|move|copy|restriction))(?:\\/[\\w${}.:-]+(?:\\/(?:child\\/(?:page|attachment)|version|history|label))?)?",
+      "flags": "i",
+      "replacement": "Confluence REST API v2 (/wiki/api/v2/pages, /attachments, /labels, /versions)",
+      "docs": "https://developer.atlassian.com/cloud/confluence/rest/v2/intro/",
+      "covered": true,
+      "skipLivingV1": true,
+      "skipLabelWrite": true,
+      "skipAttachmentUpload": true
+    },
+    {
+      "id": "confluence-v1-space",
+      "pattern": "(?:wiki\\/)?rest\\/api\\/space(?:\\/[\\w${}.:-]+)?",
+      "flags": "i",
+      "replacement": "Confluence REST API v2 (/wiki/api/v2/spaces)",
+      "docs": "https://developer.atlassian.com/cloud/confluence/rest/v2/intro/",
+      "covered": true,
+      "skipSpaceWrite": true
+    },
+    {
+      "id": "confluence-v1-client-path",
+      "pattern": "(?:\\$ApiUri\\/(?:content|space)(?!\\/search|body\\/convert|[^\\s'\"]*(?:\\/download|\\/move|\\/copy|\\/restriction))(?:\\/[^\\s'\"]+)?|self\\._(?:get|post|put|delete)\\(\\s*f?[\"'](?:content|space)(?:\\/[^\"']*)?[\"']|apiPath\\s*\\+\\s*[\"']\\/(?:content|space)(?!\\/search)(?:\\/[^\"']*)?[\"'])",
+      "flags": "i",
+      "replacement": "Confluence REST API v2 (/wiki/api/v2/pages, /spaces)",
+      "docs": "https://developer.atlassian.com/cloud/confluence/rest/v2/intro/",
+      "covered": true,
+      "skipLivingV1": true,
+      "skipLabelWrite": true,
+      "requireContext": "confluence|spaceKey|ApiUri"
+    }
+  ]
+}

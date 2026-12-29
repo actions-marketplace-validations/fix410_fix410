@@ -1,0 +1,70 @@
+{
+  "group": "mde-hunting",
+  "vendorDocs": "https://learn.microsoft.com/graph/api/resources/security-api-overview",
+  "rules": [
+    {
+      "id": "hunting-advancedqueries-run",
+      "pattern": "api\\/advancedqueries\\/run\\b",
+      "flags": "i",
+      "replacement": "Microsoft Graph POST /v1.0/security/runHuntingQuery",
+      "docs": "https://learn.microsoft.com/graph/api/resources/security-api-overview",
+      "covered": true
+    },
+    {
+      "id": "hunting-advancedhunting-run",
+      "pattern": "api\\/advancedhunting\\/run\\b",
+      "flags": "i",
+      "replacement": "Microsoft Graph POST /v1.0/security/runHuntingQuery",
+      "docs": "https://learn.microsoft.com/graph/api/resources/security-api-overview",
+      "covered": true
+    },
+    {
+      "id": "hunting-advancedqueries-key",
+      "pattern": "api\\/advancedqueries\\?key=",
+      "flags": "i",
+      "replacement": "Microsoft Graph POST /v1.0/security/runHuntingQuery",
+      "docs": "https://learn.microsoft.com/graph/api/resources/security-api-overview",
+      "covered": true
+    },
+    {
+      "id": "hunting-legacy-host",
+      "pattern": "https?:\\/\\/[\\w.-]*\\.(?:securitycenter\\.(?:microsoft|windows)|security\\.microsoft)\\.(?:com|us)\\/api\\/advanced(?:queries|hunting)",
+      "flags": "i",
+      "replacement": "Microsoft Graph POST /v1.0/security/runHuntingQuery",
+      "docs": "https://learn.microsoft.com/graph/api/resources/security-api-overview",
+      "covered": true,
+      "skipIfHasRunPath": true
+    },
+    {
+      "id": "hunting-kql-split-table",
+      "pattern": "\\bDeviceAlertEvents\\b",
+      "flags": "",
+      "replacement": "AlertInfo / AlertEvidence (split table in Microsoft Graph)",
+      "docs": "https://learn.microsoft.com/defender-xdr/advanced-hunting-schema-changes",
+      "covered": false
+    },
+    {
+      "id": "hunting-kql-renamed-column",
+      "pattern": "\\b(?:MachineId|ComputerName|FileOriginUrl|InitiatingProcessAccountObjectId)\\b",
+      "flags": "",
+      "replacement": "Check renamed column/table in Graph hunting schema (e.g. DeviceId, DeviceName)",
+      "docs": "https://learn.microsoft.com/defender-xdr/advanced-hunting-schema-changes",
+      "covered": false,
+      "onlyExts": [
+        ".kql"
+      ]
+    },
+    {
+      "id": "hunting-kql-unbounded-join",
+      "pattern": "\\|\\s*(?:join|union)\\b",
+      "flags": "i",
+      "replacement": "Add a Timestamp > ago(...) filter to stay under Graph 180s limit",
+      "docs": "https://learn.microsoft.com/graph/api/security-security-runhuntingquery",
+      "covered": false,
+      "onlyExts": [
+        ".kql"
+      ],
+      "requireNoTimeFilter": true
+    }
+  ]
+}
